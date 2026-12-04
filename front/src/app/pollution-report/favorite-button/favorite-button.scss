@@ -1,0 +1,60 @@
+@use '../../../styles/theme' as t;
+
+:host {
+  display: inline-flex;
+}
+
+.fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1.5px solid t.$ocean-100;
+  border-radius: 999px;
+  background: t.$white;
+  color: t.$ocean-700;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: t.$ocean-100;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(t.$ocean-500, 0.5);
+    outline-offset: 2px;
+  }
+
+  .star {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  &.active {
+    border-color: #f2a93b;
+    background: #fff8e8;
+    color: #a96100;
+
+    .star {
+      animation: pop 0.25s ease-out;
+    }
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav.active .star {
+    animation: none;
+  }
+}

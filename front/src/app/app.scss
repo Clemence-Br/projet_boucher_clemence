@@ -90,6 +90,20 @@
   }
 }
 
+.nav-badge {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f2a93b;
+  color: t.$ocean-900;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .session {
   display: flex;
   align-items: center;
