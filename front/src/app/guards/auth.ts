@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { AuthState } from '../store/auth/auth.state';
+import { AuthState } from '../core/states/auth/auth.state';
 
 /** Pages privées : redirige vers /connexion si personne n'est connecté */
 export const authGuard: CanActivateFn = () => {

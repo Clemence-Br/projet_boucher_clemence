@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { AuthState } from './store/auth/auth.state';
-import { Logout } from './store/auth/auth.actions';
+import { AuthState } from './core/states/auth/auth.state';
+import { Logout } from './core/states/auth/auth.actions';
 
 @Component({
   selector: 'app-root',
