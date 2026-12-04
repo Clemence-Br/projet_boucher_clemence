@@ -1,0 +1,62 @@
+@use '../../../styles/theme' as t;
+
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: t.$ocean-900;
+  border-left: 4px solid t.$ocean-500;
+  border-radius: t.$radius;
+  box-shadow: 0 8px 24px rgba(t.$ocean-900, 0.3);
+  color: t.$white;
+  font-size: 0.85rem;
+  animation: slide-in 0.2s ease-out;
+
+  &-success {
+    border-left-color: t.$green-500;
+  }
+
+  button {
+    margin-left: auto;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    color: rgba(t.$white, 0.7);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: t.$white;
+    }
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

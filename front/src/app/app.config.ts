@@ -7,6 +7,7 @@ import { mockBackendInterceptor } from './interceptors/mock-backend';
 import { routes } from './app.routes';
 import { provideStore } from '@ngxs/store';
 import { AuthState } from './core/states/auth/auth.state';
+import { FavoritesState } from './core/states/favorites/favorites.state';
 import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 
 export const appConfig: ApplicationConfig = {
@@ -18,6 +19,9 @@ export const appConfig: ApplicationConfig = {
         environment.mock.users || environment.mock.pollutions ? [mockBackendInterceptor] : [],
       ),
     ),
-    provideStore([AuthState], withNgxsStoragePlugin({ keys: ['auth'] })),
+    provideStore(
+      [AuthState, FavoritesState],
+      withNgxsStoragePlugin({ keys: ['auth', 'favorites'] }),
+    ),
   ],
 };

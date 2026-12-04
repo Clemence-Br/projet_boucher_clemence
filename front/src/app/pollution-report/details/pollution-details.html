@@ -44,6 +44,7 @@
     </dl>
 
     <div class="actions">
+      <app-favorite-button [pollution]="p" [withLabel]="true" />
       <a class="btn btn-secondary" [routerLink]="['/pollutions', p.id, 'edit']">Modifier</a>
       <button type="button" class="btn btn-danger" (click)="remove(p)">Supprimer</button>
     </div>

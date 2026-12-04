@@ -63,6 +63,7 @@
         </a>
 
         <div class="item-actions">
+          <app-favorite-button [pollution]="p" />
           <a class="btn btn-secondary btn-sm" [routerLink]="['/pollutions', p.id, 'edit']">
             Modifier
           </a>

@@ -50,7 +50,8 @@ main > app-pollution-form {
 }
 
 // Cartes larges : listes
-app-user-list {
+app-user-list,
+app-favorites-page {
   @include card(860px);
 }
 
