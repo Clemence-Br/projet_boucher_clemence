@@ -1,0 +1,35 @@
+<header class="page-header">
+  <h2>
+    Mes favoris <span class="count">({{ count() }})</span>
+  </h2>
+
+  @if (count() > 0) {
+    <button type="button" class="btn btn-danger btn-sm" (click)="clearAll()">
+      Vider tous mes favoris
+    </button>
+  }
+</header>
+
+@if (count() === 0) {
+  <div class="empty">
+    <span class="empty-icon" aria-hidden="true">☆</span>
+    <p class="state">Aucun favori enregistré.</p>
+    <p class="hint">Épinglez des signalements avec l'étoile pour les retrouver ici.</p>
+    <a class="btn btn-primary" routerLink="/pollutions">Voir les pollutions</a>
+  </div>
+} @else {
+  <ul class="list">
+    @for (p of favorites(); track p.id) {
+      <li class="item">
+        <a class="item-main" [routerLink]="['/pollutions', p.id]">
+          <span class="item-title">{{ p.title }}</span>
+          <span class="badge">{{ p.type }}</span>
+          <span class="item-meta">
+            📍 {{ p.location }} · {{ p.observationDate | date: 'dd/MM/yyyy' }}
+          </span>
+        </a>
+        <app-favorite-button [pollution]="p" />
+      </li>
+    }
+  </ul>
+}

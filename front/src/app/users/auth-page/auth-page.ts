@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 import { Credentials, User } from '../../models/user';
-import { UserService } from '../../services/user';
+import { UserService } from '../../core/services/user';
 import { Login } from '../../core/states/auth/auth.actions';
 import { LoginForm } from '../login-form/login-form';
 import { RegisterForm } from '../register-form/register-form';

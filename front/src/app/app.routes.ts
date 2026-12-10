@@ -24,6 +24,11 @@ export const routes: Routes = [
         path: 'utilisateurs',
         loadChildren: () => import('./users/users.routes').then((m) => m.USER_ROUTES),
       },
+      {
+        path: 'favoris',
+        loadComponent: () =>
+          import('./pollution-report/favorites/favorites-page').then((m) => m.FavoritesPage),
+      },
     ],
   },
 

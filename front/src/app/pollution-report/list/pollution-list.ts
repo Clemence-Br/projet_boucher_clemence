@@ -6,15 +6,18 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { RemoveFavorite } from '../../core/states/favorites/favorites.actions';
+import { Store } from '@ngxs/store';
 import { DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { POLLUTION_TYPES, Pollution } from '../../models/pollution';
-import { PollutionService } from '../../services/pollution';
+import { PollutionService } from '../../core/services/pollution';
 import { HighlightPollutionDirective } from '../../directives/highlight-pollution';
 import { PollutionLevelPipe } from '../../pipes/pollution-level';
+import { FavoriteButton } from '../favorite-button/favorite-button';
 
 @Component({
   selector: 'app-pollution-list',
@@ -24,6 +27,7 @@ import { PollutionLevelPipe } from '../../pipes/pollution-level';
     DatePipe,
     HighlightPollutionDirective,
     PollutionLevelPipe,
+    FavoriteButton,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pollution-list.html',
@@ -31,6 +35,7 @@ import { PollutionLevelPipe } from '../../pipes/pollution-level';
 })
 export class PollutionList implements OnInit {
   private readonly service = inject(PollutionService);
+  private readonly store = inject(Store);
 
   readonly pollutionTypes = POLLUTION_TYPES;
 
@@ -96,7 +101,10 @@ export class PollutionList implements OnInit {
     if (!confirm(`Supprimer « ${pollution.title} » ?`)) return;
 
     this.service.delete(pollution.id).subscribe({
-      next: () => this.pollutions.update((list) => list.filter((p) => p.id !== pollution.id)),
+      next: () => {
+        this.store.dispatch(new RemoveFavorite(pollution.id));
+        this.pollutions.update((list) => list.filter((p) => p.id !== pollution.id));
+      },
       error: (err: Error) => this.errorMessage.set(err.message),
     });
   }
