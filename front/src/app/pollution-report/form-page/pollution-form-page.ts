@@ -8,9 +8,11 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 import { Pollution, PollutionData } from '../../models/pollution';
-import { PollutionService } from '../../services/pollution';
+import { PollutionService } from '../../core/services/pollution';
+import { UpdateFavorite } from '../../core/states/favorites/favorites.actions';
 import { PollutionForm } from '../form/pollution-form';
 
 @Component({
@@ -22,6 +24,7 @@ import { PollutionForm } from '../form/pollution-form';
 export class PollutionFormPage implements OnInit {
   private readonly service = inject(PollutionService);
   private readonly router = inject(Router);
+  private readonly store = inject(Store);
 
   /** Présent sur /pollutions/:id/edit, absent sur /pollutions/new */
   readonly id = input<string>();
@@ -55,7 +58,10 @@ export class PollutionFormPage implements OnInit {
       id !== undefined ? this.service.update(Number(id), data) : this.service.create(data);
 
     request$.pipe(finalize(() => this.saving.set(false))).subscribe({
-      next: (saved) => this.router.navigate(['/pollutions', saved.id]),
+      next: (saved) => {
+        if (id !== undefined) this.store.dispatch(new UpdateFavorite(saved));
+        this.router.navigate(['/pollutions', saved.id]);
+      },
       error: (err: Error) => this.errorMessage.set(err.message),
     });
   }

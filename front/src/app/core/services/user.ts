@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
-import { environment } from '../../environments/environment';
-import { User, UserCreate, Credentials } from '../models/user';
+import { environment } from '../../../environments/environment';
+import { User, UserCreate, Credentials } from '../../models/user';
 
 const ERROR_MESSAGES: Record<number, string> = {
   0: 'Impossible de joindre le serveur. Vérifiez votre connexion.',

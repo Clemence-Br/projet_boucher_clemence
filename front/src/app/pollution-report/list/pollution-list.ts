@@ -14,7 +14,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { POLLUTION_TYPES, Pollution } from '../../models/pollution';
-import { PollutionService } from '../../services/pollution';
+import { PollutionService } from '../../core/services/pollution';
 import { HighlightPollutionDirective } from '../../directives/highlight-pollution';
 import { PollutionLevelPipe } from '../../pipes/pollution-level';
 import { FavoriteButton } from '../favorite-button/favorite-button';

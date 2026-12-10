@@ -3,7 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Pollution } from '../../models/pollution';
-import { PollutionService } from '../../services/pollution';
+import { PollutionService } from '../../core/services/pollution';
 import { PollutionPhoto } from '../photo/pollution-photo';
 import { HighlightPollutionDirective } from '../../directives/highlight-pollution';
 import { PollutionLevelPipe } from '../../pipes/pollution-level';

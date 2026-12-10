@@ -27,9 +27,4 @@ export class FavoritesPage {
     this.store.dispatch(new ClearFavorites());
     this.toast.show('Tous vos favoris ont été supprimés.', 'info');
   }
-
-  remove(pollution: Pollution): void {
-    this.store.dispatch(new RemoveFavorite(pollution.id));
-    this.toast.show('Retiré de vos favoris.', 'info');
-  }
 }

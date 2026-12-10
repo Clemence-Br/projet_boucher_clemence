@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { User } from '../../models/user';
-import { UserService } from '../../services/user';
+import { UserService } from '../../core/services/user';
 
 @Component({
   selector: 'app-user-list',
